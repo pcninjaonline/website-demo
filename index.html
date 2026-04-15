@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Circolo Vela Cernobbio – Prototype</title>
+  <style>
+    :root {
+      --bg: #f4f9fc;
+      --surface: #ffffff;
+      --surface-2: #eef6fb;
+      --text: #183042;
+      --muted: #5d7383;
+      --primary: #0b6fa4;
+      --primary-dark: #084f75;
+      --accent: #21b3d6;
+      --success: #1f8f62;
+      --shadow: 0 12px 35px rgba(13, 51, 76, 0.12);
+      --radius: 22px;
+      --radius-sm: 16px;
+      --max: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select {
+      font: inherit;
+    }
+
+    .topbar {
+      background: #0c2433;
+      color: #e8f7ff;
+      font-size: 0.92rem;
+    }
+
+    .topbar-inner,
+    .nav-inner,
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(9, 50, 73, 0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      box-shadow: var(--shadow);
+      flex: 0 0 auto;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.1;
+    }
+
+    .brand-text p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      box-shadow: 0 10px 24px rgba(11,111,164,.24);
+    }
+    .btn-secondary {
+      background: white;
+      color: var(--text);
+      border: 1px solid rgba(12, 57, 84, 0.12);
+    }
+    .btn-dark {
+      background: #0d2839;
+      color: white;
+    }
+    .btn-success {
+      background: #23b26d;
+      color: white;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(10, 47, 67, 0.42), rgba(7, 47, 72, 0.28)),
+        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: white;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 90px;
+      background: linear-gradient(to top, var(--bg), transparent);
+    }
+
+    .hero-grid {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+      padding: 78px 0 118px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      backdrop-filter: blur(8px);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .hero h2 {
+      font-size: clamp(2.2rem, 5vw, 4.7rem);
+      line-height: 0.98;
+      margin: 18px 0 16px;
+      max-width: 9.5ch;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      max-width: 650px;
+      color: rgba(255,255,255,0.92);
+      margin: 0 0 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .glass-card {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 24px;
+      padding: 22px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 45px rgba(5, 33, 49, 0.18);
+    }
+
+    .hero-panel h3 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+    }
+
+    .hero-panel p {
+      margin: 0 0 18px;
+      font-size: 0.97rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .hero-stat {
+      background: rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 1.3rem;
+    }
+
+    section {
+      padding: 68px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h3 {
+      margin: 0 0 8px;
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      line-height: 1.02;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .cards-3,
+    .cards-4,
+    .cards-2 {
+      display: grid;
+      gap: 22px;
+    }
+
+    .cards-3 { grid-template-columns: repeat(3, 1fr); }
+    .cards-4 { grid-template-columns: repeat(4, 1fr); }
+    .cards-2 { grid-template-columns: repeat(2, 1fr); }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid rgba(11, 72, 102, 0.06);
+    }
+
+    .card-body { padding: 22px; }
+    .card h4 { margin: 0 0 8px; font-size: 1.2rem; }
+    .card p { margin: 0; color: var(--muted); }
+
+    .img-cover {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .badge {
+      display: inline-flex;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #e8f7ff;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .course-meta,
+    .event-meta,
+    .list-clean {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      display: grid;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+
+    .feature-strip {
+      background: linear-gradient(135deg, #0d3044, #0f5f89);
+      color: white;
+    }
+
+    .strip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .strip-item {
+      background: rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .strip-item strong {
+      display: block;
+      font-size: 1.04rem;
+      margin-bottom: 6px;
+    }
+
+    .booking-wrap {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .booking-panel,
+    .summary-panel,
+    .info-panel {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(11, 72, 102, 0.06);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field label {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      border: 1px solid rgba(10, 71, 101, 0.12);
+      background: #f8fcff;
+      padding: 14px 15px;
+      border-radius: 14px;
+      color: var(--text);
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(9, 57, 81, 0.08);
+      color: var(--muted);
+    }
+
+    .summary-row strong { color: var(--text); }
+    .summary-total {
+      margin-top: 14px;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+
+    .payment-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--surface-2);
+    }
+
+    .payment-options {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: white;
+      border: 1px solid rgba(8, 81, 117, 0.12);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .showcase {
+      background: linear-gradient(180deg, transparent, #ecf7fd 40%, transparent);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 22px;
+    }
+
+    .stack {
+      display: grid;
+      gap: 22px;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, #dff5fb, #f8fdff);
+      border-radius: 26px;
+      padding: 28px;
+      border: 1px solid rgba(8, 83, 121, 0.08);
+      box-shadow: var(--shadow);
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .social-card {
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .faq {
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .faq-item strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.02rem;
+    }
+
+    footer {
+      background: #0d2433;
+      color: #d8eef9;
+      padding: 54px 0 30px;
+      margin-top: 18px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr 0.9fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .footer-title {
+      margin: 0 0 10px;
+      color: white;
+      font-size: 1.1rem;
+    }
+
+    .footer-note {
+      color: #b7d5e5;
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .footer-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 9px;
+      color: #b7d5e5;
+    }
+
+    .mini {
+      font-size: 0.88rem;
+      color: #a4c6d7;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 18px;
+    }
+
+    .wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: end;
+      gap: 10px;
+    }
+
+    .wa-panel {
+      width: min(340px, calc(100vw - 28px));
+      background: white;
+      border-radius: 22px;
+      box-shadow: 0 18px 40px rgba(8, 36, 54, 0.2);
+      overflow: hidden;
+      display: none;
+    }
+
+    .wa-panel.open { display: block; }
+
+    .wa-head {
+      background: linear-gradient(135deg, #1ea952, #27d367);
+      color: white;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wa-body {
+      padding: 16px;
+      background: #f4faf6;
+    }
+
+    .wa-message {
+      background: white;
+      padding: 12px 14px;
+      border-radius: 16px 16px 16px 6px;
+      box-shadow: 0 6px 18px rgba(10, 52, 30, 0.08);
+      margin-bottom: 12px;
+      color: #234;
+      font-size: 0.95rem;
+    }
+
+    .wa-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .wa-toggle {
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      border: 0;
+      background: linear-gradient(135deg, #1fb95c, #24d366);
+      color: white;
+      font-size: 1.8rem;
+      box-shadow: 0 14px 28px rgba(22, 166, 84, 0.32);
+      cursor: pointer;
+    }
+
+    .success-msg {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #e8fff3;
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .success-msg.show { display: block; }
+
+    @media (max-width: 1100px) {
+      .cards-4 { grid-template-columns: repeat(2, 1fr); }
+      .hero-grid,
+      .booking-wrap,
+      .gallery-grid,
+      .footer-grid,
+      .strip-grid,
+      .social-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h2 { max-width: 12ch; }
+    }
+
+    @media (max-width: 860px) {
+      .cards-3,
+      .cards-2,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .hero-grid {
+        padding-top: 54px;
+        padding-bottom: 96px;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn { width: 100%; }
+      .hero-stats { grid-template-columns: 1fr; }
+      section { padding: 54px 0; }
+    }
+
+    @media (max-width: 560px) {
+      .topbar-inner,
+      .nav-inner,
+      .container,
+      .hero-grid {
+        width: min(calc(100% - 22px), var(--max));
+      }
+      .brand-text h1 { font-size: 0.95rem; }
+      .brand-text p { font-size: 0.8rem; }
+      .booking-panel,
+      .summary-panel,
+      .info-panel,
+      .cta-box,
+      .card-body { padding: 18px; }
+      .hero h2 { font-size: 2.25rem; }
+      .wa-float { right: 12px; bottom: 12px; }
+      .wa-toggle { width: 58px; height: 58px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div>Scuola vela, corsi stagionali, prenotazioni online e supporto diretto</div>
+      <div>Contatto rapido • WhatsApp • Social • Pagamenti online</div>
+    </div>
+  </div>
+
+  <div class="nav-wrap">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-badge">CV</div>
+        <div class="brand-text">
+          <h1>Circolo Vela Cernobbio</h1>
+          <p>Prototype concept – versione premium mobile-first</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#corsi">Corsi</a>
+        <a href="#booking">Prenota</a>
+        <a href="#eventi">Eventi</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contatti">Contatti</a>
+        <a class="btn btn-primary" href="#booking">Iscriviti Ora</a>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Lago di Como • Esperienza • Formazione • Community</span>
+        <h2>Vivi la vela con un sito all’altezza del circolo.</h2>
+        <p>
+          Un concept moderno per presentare corsi, gestire prenotazioni, ricevere pagamenti online,
+          mostrare eventi, attivare newsletter e offrire un contatto immediato via WhatsApp.
+        </p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-primary">Prenota una prova</a>
+          <a href="#corsi" class="btn btn-secondary">Scopri i corsi</a>
+        </div>
+      </div>
+      <div class="glass-card hero-panel">
+        <h3>Esperienza digitale completa</h3>
+        <p>
+          Prototipo pensato per una navigazione semplice su smartphone, tablet e desktop,
+          con flussi chiari per iscrizioni, pagamenti e richieste rapide.
+        </p>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>4</strong><span>Tipi di corsi</span></div>
+          <div class="hero-stat"><strong>24/7</strong><span>Richieste online</span></div>
+          <div class="hero-stat"><strong>1 click</strong><span>Contatto WhatsApp</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h3>Una struttura più forte, più chiara, più moderna</h3>
+          <p>Questa anteprima mostra come il nuovo sito può trasmettere professionalità, semplicità di utilizzo e valore reale per famiglie, soci, allievi e sponsor.</p>
+        </div>
+      </div>
+      <div class="cards-3">
+        <article class="card">
+          <div class="card-body">
+            <span class="badge">Booking & iscrizioni</span>
+            <h4>Prenotazioni online</h4>
+            <p>Richiesta immediata per corsi, open day, lezioni prova e attività stagionali con riepilogo automatico.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="badge">Pagamenti</span>
+            <h4>Incasso digitale</h4>
+            <p>Pagamento o acconto online collegato a corsi ed eventi, con flusso più comodo e professionale.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="badge">Comunicazione</span>
+            <h4>WhatsApp, social, newsletter</h4>
+            <p>Contatto diretto, form veloci, acquisizione lead e aggiornamenti per eventi, corsi e iniziative del circolo.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature-strip">
+    <div class="container">
+      <div class="strip-grid">
+        <div class="strip-item"><strong>Responsive totale</strong><span>Esperienza ottimizzata su mobile, tablet e desktop.</span></div>
+        <div class="strip-item"><strong>SEO orientato a Google</strong><span>Struttura tecnica pronta per migliorare visibilità e ranking locale.</span></div>
+        <div class="strip-item"><strong>Sicurezza inclusa</strong><span>Protezione base, connessione sicura, backup e gestione aggiornamenti.</span></div>
+        <div class="strip-item"><strong>Immagine premium</strong><span>Look più professionale e più convincente rispetto al sito attuale.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="corsi">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h3>Corsi e attività presentati in modo più vendibile</h3>
+          <p>Ogni attività può avere una scheda chiara, una data, un prezzo, un pulsante di prenotazione e un percorso semplice per il visitatore.</p>
+        </div>
+      </div>
+      <div class="cards-4">
+        <article class="card">
+          <img class="img-cover" src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80" alt="Corso bambini" />
+          <div class="card-body">
+            <span class="badge">Bambini</span>
+            <h4>Scuola vela junior</h4>
+            <p>Percorso introduttivo sicuro, dinamico e guidato per i più piccoli.</p>
+            <ul class="course-meta">
+              <li>• Età: 7–12 anni</li>
+              <li>• Durata: 4 settimane</li>
+              <li>• Da €160</li>
+            </ul>
+          </div>
+        </article>
+        <article class="card">
+          <img class="img-cover" src="https://images.unsplash.com/photo-1521335629791-ce4aec67dd53?auto=format&fit=crop&w=900&q=80" alt="Corso ragazzi" />
+          <div class="card-body">
+            <span class="badge">Ragazzi</span>
+            <h4>Corso teen sailing</h4>
+            <p>Formazione pratica con focus su autonomia, sicurezza e tecnica.</p>
+            <ul class="course-meta">
+              <li>• Età: 13–17 anni</li>
+              <li>• Durata: 6 settimane</li>
+              <li>• Da €220</li>
+            </ul>
+          </div>
+        </article>
+        <article class="card">
+          <img class="img-cover" src="https://images.unsplash.com/photo-1493558103817-58b2924bce98?auto=format&fit=crop&w=900&q=80" alt="Corso adulti" />
+          <div class="card-body">
+            <span class="badge">Adulti</span>
+            <h4>Corso base adulti</h4>
+            <p>Esperienza pensata per chi vuole iniziare o tornare in acqua con metodo.</p>
+            <ul class="course-meta">
+              <li>• Weekend o serale</li>
+              <li>• 5 lezioni</li>
+              <li>• Da €290</li>
+            </ul>
+          </div>
+        </article>
+        <article class="card">
+          <img class="img-cover" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80" alt="Kayak e attività" />
+          <div class="card-body">
+            <span class="badge">Attività speciali</span>
+            <h4>Kayak & open water</h4>
+            <p>Attività extra per ampliare l’offerta e rendere il sito più attrattivo.</p>
+            <ul class="course-meta">
+              <li>• Sessioni giornaliere</li>
+              <li>• Prenotazione immediata</li>
+              <li>• Da €45</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking" class="showcase">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h3>Demo prenotazione interattiva</h3>
+          <p>Qui sotto il cliente può vedere una simulazione realistica del flusso di prenotazione e pagamento.</p>
+        </div>
+      </div>
+      <div class="booking-wrap">
+        <div class="booking-panel">
+          <span class="badge">Prototype booking flow</span>
+          <h4 style="margin:0 0 18px; font-size:1.55rem;">Prenota il tuo corso</h4>
+          <div class="form-grid">
+            <div class="field">
+              <label for="course">Corso</label>
+              <select id="course">
+                <option value="160">Scuola vela junior — €160</option>
+                <option value="220">Teen sailing — €220</option>
+                <option value="290">Corso base adulti — €290</option>
+                <option value="45">Kayak experience — €45</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="session">Sessione</label>
+              <select id="session">
+                <option value="0">Mattina</option>
+                <option value="10">Pomeriggio + €10</option>
+                <option value="15">Weekend + €15</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="date">Data</label>
+              <input id="date" type="date" />
+            </div>
+            <div class="field">
+              <label for="people">Partecipanti</label>
+              <select id="people">
+                <option value="1">1 partecipante</option>
+                <option value="2">2 partecipanti</option>
+                <option value="3">3 partecipanti</option>
+                <option value="4">4 partecipanti</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="name">Nome e cognome</label>
+              <input id="name" type="text" placeholder="Inserisci nome e cognome" />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="nome@email.it" />
+            </div>
+            <div class="field">
+              <label for="phone">Telefono</label>
+              <input id="phone" type="text" placeholder="+39 ..." />
+            </div>
+          </div>
+          <div class="payment-box">
+            <strong>Pagamento prototipo</strong>
+            <div class="payment-options">
+              <span class="pill">Carta</span>
+              <span class="pill">Apple Pay</span>
+              <span class="pill">Google Pay</span>
+              <span class="pill">Acconto</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:18px;">
+            <button class="btn btn-primary" id="bookBtn">Conferma prenotazione</button>
+            <button class="btn btn-secondary" id="payBtn">Simula pagamento</button>
+          </div>
+          <div id="successMsg" class="success-msg">Operazione simulata con successo. Il flusso finale sarà collegato a prenotazione, email e pagamento online.</div>
+        </div>
+
+        <div class="summary-panel">
+          <span class="badge">Riepilogo automatico</span>
+          <h4 style="margin:0 0 18px; font-size:1.55rem;">Dettaglio richiesta</h4>
+          <div class="summary-row"><span>Corso selezionato</span><strong id="sumCourse">Scuola vela junior</strong></div>
+          <div class="summary-row"><span>Sessione</span><strong id="sumSession">Mattina</strong></div>
+          <div class="summary-row"><span>Partecipanti</span><strong id="sumPeople">1</strong></div>
+          <div class="summary-row"><span>Data</span><strong id="sumDate">Da scegliere</strong></div>
+          <div class="summary-row"><span>Quota corso</span><strong id="sumBase">€160</strong></div>
+          <div class="summary-row"><span>Supplemento sessione</span><strong id="sumExtra">€0</strong></div>
+          <div class="summary-total"><span>Totale demo</span><span id="sumTotal">€160</span></div>
+
+          <div class="info-panel" style="margin-top:22px; background:#f8fcff;">
+            <h4 style="margin-top:0;">Inclusioni premium del nuovo sito</h4>
+            <ul class="list-clean">
+              <li>• Booking online e raccolta richieste</li>
+              <li>• Pagamenti e acconti digitali</li>
+              <li>• Newsletter e contatto immediato</li>
+              <li>• Collegamento social e supporto rapido</li>
+              <li>• Struttura più efficace per SEO e conversione</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="eventi">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h3>Eventi e calendario valorizzati meglio</h3>
+          <p>Invece di notizie sparse, il sito può mostrare eventi, open day, campus e regate in un formato molto più leggibile e utile.</p>
+        </div>
+      </div>
+      <div class="cards-3">
+        <article class="card">
+          <img class="img-cover" src="https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&fit=crop&w=900&q=80" alt="Open day" />
+          <div class="card-body">
+            <span class="badge">Open Day</span>
+            <h4>Giornata prova gratuita</h4>
+            <ul class="event-meta">
+              <li>• Domenica 12 luglio</li>
+              <li>• Posti limitati con prenotazione</li>
+              <li>• Ideale per nuove famiglie e soci</li>
+            </ul>
+          </div>
+        </article>
+        <article class="card">
+          <img class="img-cover" src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=900&q=80" alt="Regata" />
+          <div class="card-body">
+            <span class="badge">Regata</span>
+            <h4>Weekend sportivo sul lago</h4>
+            <ul class="event-meta">
+              <li>• Calendario sempre aggiornato</li>
+              <li>• Scheda evento dedicata</li>
+              <li>• Possibile iscrizione online</li>
+            </ul>
+          </div>
+        </article>
+        <article class="card">
+          <img class="img-cover" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Summer camp" />
+          <div class="card-body">
+            <span class="badge">Campus</span>
+            <h4>Estate e attività stagionali</h4>
+            <ul class="event-meta">
+              <li>• Presentazione chiara dei pacchetti</li>
+              <li>• CTA più forti</li>
+              <li>• Prenotazione rapida</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="showcase">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h3>Look più emozionale, più credibile, più premium</h3>
+          <p>Immagini, storytelling e layout danno subito la sensazione di un circolo attivo, organizzato e professionale.</p>
+        </div>
+      </div>
+      <div class="gallery-grid">
+        <div class="card">
+          <img class="img-cover" style="aspect-ratio:16/10;" src="https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1400&q=80" alt="Hero gallery" />
+        </div>
+        <div class="stack">
+          <div class="card"><img class="img-cover" src="https://images.unsplash.com/photo-1500462918059-b1a0cb512f1d?auto=format&fit=crop&w=900&q=80" alt="Sailing crew" /></div>
+          <div class="card"><img class="img-cover" src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=900&q=80" alt="Lake lifestyle" /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cards-2">
+        <div class="cta-box">
+          <span class="badge">WhatsApp & lead generation</span>
+          <h3 style="margin:0 0 12px;">Contatto immediato con il circolo</h3>
+          <p style="margin:0 0 18px; color:var(--muted);">Pulsante WhatsApp flottante, richiesta rapida informazioni, supporto diretto per iscrizioni e gestione più veloce dei contatti.</p>
+          <a href="#contatti" class="btn btn-dark">Vedi contatti</a>
+        </div>
+        <div class="cta-box">
+          <span class="badge">Newsletter & social</span>
+          <h3 style="margin:0 0 12px;">Più visibilità e più continuità</h3>
+          <p style="margin:0 0 18px; color:var(--muted);">Modulo newsletter, collegamento social, aggiornamenti su eventi e corsi, comunicazione più moderna e coerente.</p>
+          <a href="#social" class="btn btn-secondary">Esplora integrazioni</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="social">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h3>Integrazione social e presenza digitale</h3>
+          <p>Il sito può diventare il centro operativo di comunicazione, non solo una semplice vetrina.</p>
+        </div>
+      </div>
+      <div class="social-grid">
+        <div class="social-card"><strong>Instagram</strong><p style="color:var(--muted); margin-bottom:0;">Feed e contenuti visuali</p></div>
+        <div class="social-card"><strong>Facebook</strong><p style="color:var(--muted); margin-bottom:0;">Eventi, news e community</p></div>
+        <div class="social-card"><strong>YouTube</strong><p style="color:var(--muted); margin-bottom:0;">Video corsi e promozione</p></div>
+        <div class="social-card"><strong>Newsletter</strong><p style="color:var(--muted); margin-bottom:0;">Aggiornamenti automatici</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h3>FAQ rapide per rendere il sito ancora più utile</h3>
+          <p>Le informazioni importanti non devono essere nascoste. Una buona struttura riduce domande ripetitive e migliora l’esperienza utente.</p>
+        </div>
+      </div>
+      <div class="faq">
+        <div class="faq-item"><strong>Come prenoto una lezione prova?</strong><span>Con pochi passaggi direttamente online, con riepilogo dati e conferma inviata automaticamente.</span></div>
+        <div class="faq-item"><strong>Posso pagare online?</strong><span>Sì, il nuovo flusso prevede pagamento digitale o acconto collegato alla prenotazione.</span></div>
+        <div class="faq-item"><strong>È comodo da mobile?</strong><span>Sì, questa anteprima è stata pensata in ottica mobile-first per un uso pratico anche da smartphone.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contatti">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 class="footer-title">Circolo Vela Cernobbio</h4>
+          <p class="footer-note">Concept di restyling premium con focus su presentazione servizi, prenotazioni, pagamenti online, contatto rapido e migliore esperienza utente.</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Funzionalità incluse</h4>
+          <ul class="footer-list">
+            <li>Prenotazioni online</li>
+            <li>Pagamenti digitali</li>
+            <li>WhatsApp integrato</li>
+            <li>Social & newsletter</li>
+            <li>SEO e sicurezza</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Supporto progetto</h4>
+          <ul class="footer-list">
+            <li>PC Ninja Online</li>
+            <li>WhatsApp: 348 653 9089</li>
+            <li>Supporto web & digital upgrade</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mini">Prototype dimostrativo creato per presentazione cliente • Mobile friendly • Tablet friendly • Desktop optimized</div>
+    </div>
+  </footer>
+
+  <div class="wa-float">
+    <div class="wa-panel" id="waPanel">
+      <div class="wa-head">
+        <div>
+          <strong>Supporto rapido</strong><br />
+          <small>Risposta rapida via WhatsApp</small>
+        </div>
+        <button class="btn btn-secondary" id="closeWa" style="padding:8px 12px; border-radius:12px;">×</button>
+      </div>
+      <div class="wa-body">
+        <div class="wa-message">Ciao 👋 Benvenuto. Vuoi informazioni su corsi, prenotazioni o iscrizioni? Possiamo aiutarti rapidamente.</div>
+        <div class="wa-actions">
+          <a class="btn btn-success" href="https://wa.me/393486539089" target="_blank" rel="noopener">Apri WhatsApp</a>
+          <a class="btn btn-secondary" href="#booking">Vai alla prenotazione</a>
+        </div>
+      </div>
+    </div>
+    <button class="wa-toggle" id="waToggle" aria-label="Apri WhatsApp">💬</button>
+  </div>
+
+  <script>
+    const course = document.getElementById('course');
+    const session = document.getElementById('session');
+    const people = document.getElementById('people');
+    const date = document.getElementById('date');
+    const bookBtn = document.getElementById('bookBtn');
+    const payBtn = document.getElementById('payBtn');
+    const successMsg = document.getElementById('successMsg');
+
+    const sumCourse = document.getElementById('sumCourse');
+    const sumSession = document.getElementById('sumSession');
+    const sumPeople = document.getElementById('sumPeople');
+    const sumDate = document.getElementById('sumDate');
+    const sumBase = document.getElementById('sumBase');
+    const sumExtra = document.getElementById('sumExtra');
+    const sumTotal = document.getElementById('sumTotal');
+
+    function updateSummary() {
+      const base = Number(course.value || 0);
+      const extra = Number(session.value || 0);
+      const qty = Number(people.value || 1);
+      const total = (base + extra) * qty;
+
+      sumCourse.textContent = course.options[course.selectedIndex].text.split('—')[0].trim();
+      sumSession.textContent = session.options[session.selectedIndex].text.split('+')[0].trim();
+      sumPeople.textContent = qty;
+      sumDate.textContent = date.value ? new Date(date.value).toLocaleDateString('it-IT') : 'Da scegliere';
+      sumBase.textContent = '€' + base;
+      sumExtra.textContent = '€' + extra;
+      sumTotal.textContent = '€' + total;
+    }
+
+    [course, session, people, date].forEach(el => el.addEventListener('change', updateSummary));
+
+    [bookBtn, payBtn].forEach(btn => {
+      btn.addEventListener('click', () => {
+        successMsg.classList.add('show');
+        updateSummary();
+      });
+    });
+
+    updateSummary();
+
+    const waPanel = document.getElementById('waPanel');
+    const waToggle = document.getElementById('waToggle');
+    const closeWa = document.getElementById('closeWa');
+
+    waToggle.addEventListener('click', () => waPanel.classList.toggle('open'));
+    closeWa.addEventListener('click', () => waPanel.classList.remove('open'));
+  </script>
+</body>
+</html>
